@@ -55,6 +55,7 @@ Partenaires et exposants restent deux tables (`partners` et `exhibitors`), chacu
   - le contact principal est le **responsable de la facturation** (nom, courriel, téléphone) ;
   - le contact secondaire est le **responsable du kiosque** sur place pendant l'événement (nom, courriel). La fiche n'a pas de champ pour son téléphone : quand on accepte une demande, il est noté dans les notes de contact.
 - **Kiosque et livrables** : cette section remplace « Activation et kiosque ». Les champs d'activation ont été retirés du formulaire ; leurs colonnes restent en base, vides.
+- **Facture** (section Suivi administratif) : téléverser le PDF de la facture (déjà faite ailleurs) et l'envoyer par courriel au responsable de la facturation, en pièce jointe réelle, depuis partenariat@geomtl.com. Le fichier reste dans le bucket Supabase Storage privé `factures` (migration [V014](../supabase/migrations/V014__factures.sql)), ce qui permet de le retélécharger ou de le renvoyer sans le téléverser à nouveau. Une copie du courriel part aussi au membre du comité qui l'envoie. `invoice_url` reste un champ à part, pour un lien externe facultatif (Drive, etc.).
 
 ## Fichiers
 

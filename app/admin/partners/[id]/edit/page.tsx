@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { getPartnerById } from '@/lib/data/partners'
 import { PartnerForm } from '@/components/admin/partners/PartnerForm'
 import { PartnerTypeBadge, PartnerStatusBadge } from '@/components/admin/partners/PartnerStatusBadge'
+import { peutEditer, sessionCourante } from '@/lib/auth/droits'
 
 export const metadata = {
   title: 'Modifier un partenaire - Admin GÉOMTL',
@@ -14,7 +15,7 @@ export default async function EditPartnerPage(
   }
 ) {
   const params = await props.params;
-  const partner = await getPartnerById(params.id)
+  const [partner, { role }] = await Promise.all([getPartnerById(params.id), sessionCourante()])
   if (!partner) notFound()
 
   return (
@@ -38,7 +39,7 @@ export default async function EditPartnerPage(
         </div>
       </div>
 
-      <PartnerForm partner={partner} />
+      <PartnerForm partner={partner} peutModifier={peutEditer(role)} />
     </div>
   )
 }

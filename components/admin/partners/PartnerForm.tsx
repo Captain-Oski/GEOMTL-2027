@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { savePartner } from '@/lib/actions/partners'
 import { TYPES_PARTENAIRE } from '@/lib/partenaires'
+import { BlocFacture } from '@/components/admin/factures/BlocFacture'
 import type {
   Partner, PartnerType, PartnerStatus, PaymentStatus, BoothStatus,
 } from '@/lib/supabase/types'
@@ -78,7 +79,7 @@ function Grid({ children }: { children: React.ReactNode }) {
 
 // ─── Main form ─────────────────────────────────────────────
 
-export function PartnerForm({ partner }: { partner?: Partner }) {
+export function PartnerForm({ partner, peutModifier = true }: { partner?: Partner; peutModifier?: boolean }) {
   const router = useRouter()
   const [form, setForm] = useState<Partial<Partner>>(partner ?? DEFAULTS)
   const [saving, setSaving] = useState(false)
@@ -399,6 +400,15 @@ export function PartnerForm({ partner }: { partner?: Partner }) {
             <input type="url" value={String(form.invoice_url ?? '')} onChange={(e) => set('invoice_url', e.target.value)} className={inputClass} placeholder="https://..." />
           </div>
         </Grid>
+        {partner?.id && (
+          <BlocFacture
+            table="partners"
+            id={partner.id}
+            invoiceSentDate={partner.invoice_sent_date}
+            invoiceFilePath={partner.invoice_file_path}
+            peutModifier={peutModifier}
+          />
+        )}
         <div>
           <label className={labelClass}>Notes internes</label>
           {textarea('internal_notes', 3)}

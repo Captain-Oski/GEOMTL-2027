@@ -290,3 +290,90 @@ function gabaritInvitation({
 </body>
 </html>`
 }
+
+// ─── Facture ────────────────────────────────────────────────
+// Courriel bilingue (FR puis EN) envoyé depuis la fiche partenaire ou
+// exposant, avec le PDF de la facture en pièce jointe réelle (voir
+// lib/actions/factures.ts). Pas de montant ni de lien : la pièce jointe
+// suffit, et aucune donnée de montant fiable n'existe sur les fiches.
+
+export function texteFacture(entrepriseBrut: string, contactNom: string | null): { subject: string; text: string; html: string } {
+  const entreprise = echapper(entrepriseBrut)
+  const salutation = contactNom ? `Bonjour ${contactNom},` : 'Bonjour,'
+  const salutationEn = contactNom ? `Hello ${contactNom},` : 'Hello,'
+
+  const text = [
+    salutation,
+    '',
+    `Vous trouverez ci-joint la facture GÉOMTL 2027 pour ${entrepriseBrut}.`,
+    '',
+    'Pour toute question, répondez simplement à ce courriel.',
+    '',
+    "Merci de votre soutien,",
+    "L'équipe GÉOMTL 2027 — partenariat@geomtl.com",
+    '',
+    '—',
+    '',
+    salutationEn,
+    '',
+    `Please find attached the GÉOMTL 2027 invoice for ${entrepriseBrut}.`,
+    '',
+    'Questions? Just reply to this email.',
+    '',
+    'Thank you for your support,',
+    'The GÉOMTL 2027 team — partenariat@geomtl.com',
+  ].join('\n')
+
+  const html = `<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GÉOMTL 2027</title>
+</head>
+<body style="margin:0; padding:0; background:${TEINTE.cremeFonce};">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${TEINTE.cremeFonce};">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px; max-width:100%; background:${TEINTE.creme};">
+
+          <tr>
+            <td style="background:${TEINTE.encre}; padding:22px 28px;">
+              <span style="font-family:Georgia, 'Times New Roman', serif; font-size:20px; font-weight:bold; color:${TEINTE.creme}; letter-spacing:0.5px;">GÉOMTL</span>
+              <span style="font-family:Arial, Helvetica, sans-serif; font-size:13px; color:${TEINTE.limeLisible}; letter-spacing:2px; vertical-align:middle; margin-left:6px;">2027</span>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:32px 28px;">
+              <p style="margin:0 0 18px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; color:${TEINTE.encre};">${salutation}</p>
+              <p style="margin:0 0 24px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:24px; color:${TEINTE.encreDouce};">Vous trouverez ci-joint la facture GÉOMTL 2027 pour <strong style="color:${TEINTE.encre};">${entreprise}</strong>.</p>
+              <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:13px; color:${TEINTE.encreDouce};">Pour toute question, répondez simplement à ce courriel.</p>
+            </td>
+          </tr>
+
+          <tr><td style="border-top:1px solid ${TEINTE.cremeFonce};"></td></tr>
+
+          <tr>
+            <td style="padding:28px 28px;">
+              <p style="margin:0 0 18px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; color:${TEINTE.encre};">${salutationEn}</p>
+              <p style="margin:0 0 20px 0; font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:22px; color:${TEINTE.encreDouce};">Please find attached the GÉOMTL 2027 invoice for <strong style="color:${TEINTE.encre};">${entreprise}</strong>.</p>
+              <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:13px; color:${TEINTE.encreDouce};">Questions? Just reply to this email.</p>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="background:${TEINTE.encre}; padding:22px 28px;">
+              <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:12px; color:${TEINTE.cremeFonce};">${EVENT_CONFIG.address.fr}</p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`
+
+  return { subject: enLigne(`GÉOMTL 2027 : facture — ${entrepriseBrut}`), text, html }
+}

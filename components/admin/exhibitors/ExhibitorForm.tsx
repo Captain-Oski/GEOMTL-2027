@@ -4,9 +4,11 @@ import { useState, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import type { Exhibitor, ExhibitorStatus, PaymentStatus, BoothStatus, BoothSize } from '@/lib/supabase/types'
 import { saveExhibitor } from '@/lib/actions/exhibitors'
+import { BlocFacture } from '@/components/admin/factures/BlocFacture'
 
 interface Props {
   exhibitor?: Exhibitor
+  peutModifier?: boolean
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -40,7 +42,7 @@ const COMPLETENESS_FIELDS: (keyof Exhibitor)[] = [
   'booth_number', 'logo_received', 'company_name_confirmed', 'description_received',
 ]
 
-export function ExhibitorForm({ exhibitor }: Props) {
+export function ExhibitorForm({ exhibitor, peutModifier = true }: Props) {
   const router = useRouter()
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -318,6 +320,17 @@ export function ExhibitorForm({ exhibitor }: Props) {
         <Field label="URL facture">
           <input type="url" className={input} placeholder="https://..." value={form.invoice_url ?? ''} onChange={(e) => set('invoice_url', e.target.value || null)} />
         </Field>
+        {exhibitor?.id && (
+          <Field label="" span={3}>
+            <BlocFacture
+              table="exhibitors"
+              id={exhibitor.id}
+              invoiceSentDate={exhibitor.invoice_sent_date}
+              invoiceFilePath={exhibitor.invoice_file_path}
+              peutModifier={peutModifier}
+            />
+          </Field>
+        )}
         <Field label="Notes internes" span={3}>
           <textarea className={textarea} rows={3} value={form.internal_notes ?? ''} onChange={(e) => set('internal_notes', e.target.value || null)} />
         </Field>

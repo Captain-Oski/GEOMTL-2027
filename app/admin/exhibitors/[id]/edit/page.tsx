@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { getExhibitorById } from '@/lib/data/exhibitors'
 import { ExhibitorForm } from '@/components/admin/exhibitors/ExhibitorForm'
 import { ExposantBadge, PartnerStatusBadge } from '@/components/admin/partners/PartnerStatusBadge'
+import { peutEditer, sessionCourante } from '@/lib/auth/droits'
 
 export const metadata = {
   title: 'Modifier un exposant - Admin GÉOMTL',
@@ -14,7 +15,7 @@ export default async function EditExhibitorPage(
   }
 ) {
   const params = await props.params;
-  const exhibitor = await getExhibitorById(params.id)
+  const [exhibitor, { role }] = await Promise.all([getExhibitorById(params.id), sessionCourante()])
   if (!exhibitor) notFound()
 
   return (
@@ -38,7 +39,7 @@ export default async function EditExhibitorPage(
         </div>
       </div>
 
-      <ExhibitorForm exhibitor={exhibitor} />
+      <ExhibitorForm exhibitor={exhibitor} peutModifier={peutEditer(role)} />
     </div>
   )
 }
