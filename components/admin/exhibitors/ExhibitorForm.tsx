@@ -317,16 +317,19 @@ export function ExhibitorForm({ exhibitor, peutModifier = true }: Props) {
         <Field label="URL contrat">
           <input type="url" className={input} placeholder="https://..." value={form.contract_url ?? ''} onChange={(e) => set('contract_url', e.target.value || null)} />
         </Field>
-        <Field label="URL facture">
+        <Field label="URL facture (QuickBooks ou autre)">
           <input type="url" className={input} placeholder="https://..." value={form.invoice_url ?? ''} onChange={(e) => set('invoice_url', e.target.value || null)} />
+          {exhibitor?.id && form.invoice_url !== exhibitor.invoice_url && (
+            <p className="mt-1 text-xs text-amber-400">Enregistrez d&apos;abord vos modifications pour mettre à jour le lien envoyé.</p>
+          )}
         </Field>
         {exhibitor?.id && (
           <Field label="" span={3}>
             <BlocFacture
               table="exhibitors"
               id={exhibitor.id}
+              invoiceUrl={exhibitor.invoice_url}
               invoiceSentDate={exhibitor.invoice_sent_date}
-              invoiceFilePath={exhibitor.invoice_file_path}
               peutModifier={peutModifier}
             />
           </Field>

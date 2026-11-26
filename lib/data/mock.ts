@@ -75,7 +75,7 @@ export const MOCK_EXHIBITORS: Exhibitor[] = [
     follow_up_date: null,
     contract_url: null,
     invoice_url: null,
-    invoice_file_path: null,
+
     internal_notes: null,
     internal_owner_name: null,
     internal_owner_email: null,
@@ -127,7 +127,7 @@ export const MOCK_EXHIBITORS: Exhibitor[] = [
     follow_up_date: null,
     contract_url: null,
     invoice_url: null,
-    invoice_file_path: null,
+
     internal_notes: null,
     internal_owner_name: null,
     internal_owner_email: null,

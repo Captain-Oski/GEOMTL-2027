@@ -33,7 +33,7 @@ export const MOCK_ADMIN_EXHIBITORS: Exhibitor[] = [
     follow_up_date: null,
     contract_url: null,
     invoice_url: null,
-    invoice_file_path: null,
+
     payment_status: 'paid',
     internal_notes: 'Exposant depuis GÉOMTL 2025. Très professionnel.',
     booth_number: 'A-01',
@@ -85,7 +85,7 @@ export const MOCK_ADMIN_EXHIBITORS: Exhibitor[] = [
     follow_up_date: '2026-06-01',
     contract_url: null,
     invoice_url: null,
-    invoice_file_path: null,
+
     payment_status: 'paid',
     internal_notes: 'Logo HD en attente. Matériel promotionnel non reçu.',
     booth_number: 'A-03',
@@ -137,7 +137,7 @@ export const MOCK_ADMIN_EXHIBITORS: Exhibitor[] = [
     follow_up_date: '2026-07-01',
     contract_url: null,
     invoice_url: null,
-    invoice_file_path: null,
+
     payment_status: 'pending',
     internal_notes: "Paiement attendu après approbation interne.",
     booth_number: 'B-07',
@@ -189,7 +189,7 @@ export const MOCK_ADMIN_EXHIBITORS: Exhibitor[] = [
     follow_up_date: '2026-05-15',
     contract_url: null,
     invoice_url: null,
-    invoice_file_path: null,
+
     payment_status: 'unpaid',
     internal_notes: 'Relancer pour confirmation paiement.',
     booth_number: null,
@@ -241,7 +241,7 @@ export const MOCK_ADMIN_EXHIBITORS: Exhibitor[] = [
     follow_up_date: '2026-08-01',
     contract_url: null,
     invoice_url: null,
-    invoice_file_path: null,
+
     payment_status: 'unpaid',
     internal_notes: 'Très intéressés. En attente de leur approbation budget Q3.',
     booth_number: null,

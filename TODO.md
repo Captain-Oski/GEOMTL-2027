@@ -43,7 +43,7 @@ Le site est en ligne sur [www.geomtl.com](https://www.geomtl.com) depuis octobre
 - [ ] Créer un bucket `logos` dans Supabase Storage (accès public en lecture)
 - [ ] Configurer les politiques RLS du bucket (upload réservé aux editor/admin)
 - [ ] Ajouter un champ d'upload de fichier dans `PartnerForm` et `ExhibitorForm`
-- [x] Bucket `factures` (privé, migration V014) : envoi des factures PDF par courriel depuis les fiches
+- [x] Envoi des factures par courriel depuis les fiches (lien QuickBooks déjà collé dans `invoice_url`) ; l'essai avec PDF téléversé dans un bucket Storage a été retiré (V015)
 
 ### Contenu public du site
 - [ ] Rédiger les vraies descriptions (FR + EN) pour chaque partenaire confirmé

@@ -34,7 +34,7 @@ export const MOCK_ADMIN_PARTNERS: Partner[] = [
     follow_up_date: null,
     contract_url: null,
     invoice_url: null,
-    invoice_file_path: null,
+
     payment_status: 'paid',
     internal_notes: 'Partenaire fidèle depuis 2023. Excellent suivi.',
     promo_code: 'ESRI2027',
@@ -83,7 +83,7 @@ export const MOCK_ADMIN_PARTNERS: Partner[] = [
     follow_up_date: '2026-04-01',
     contract_url: null,
     invoice_url: null,
-    invoice_file_path: null,
+
     payment_status: 'pending',
     internal_notes: "Attente d'approbation budget municipal.",
     promo_code: null,
@@ -132,7 +132,7 @@ export const MOCK_ADMIN_PARTNERS: Partner[] = [
     follow_up_date: null,
     contract_url: null,
     invoice_url: null,
-    invoice_file_path: null,
+
     payment_status: 'paid',
     internal_notes: null,
     promo_code: null,
@@ -181,7 +181,7 @@ export const MOCK_ADMIN_PARTNERS: Partner[] = [
     follow_up_date: '2026-05-01',
     contract_url: null,
     invoice_url: null,
-    invoice_file_path: null,
+
     payment_status: 'paid',
     internal_notes: 'Attente logo HD. À relancer.',
     promo_code: 'MAPGENIE27',
@@ -230,7 +230,7 @@ export const MOCK_ADMIN_PARTNERS: Partner[] = [
     follow_up_date: '2026-06-15',
     contract_url: null,
     invoice_url: null,
-    invoice_file_path: null,
+
     payment_status: 'unpaid',
     internal_notes: 'Intéressés mais budget à confirmer en juin.',
     promo_code: null,
@@ -279,7 +279,7 @@ export const MOCK_ADMIN_PARTNERS: Partner[] = [
     follow_up_date: '2026-07-01',
     contract_url: null,
     invoice_url: null,
-    invoice_file_path: null,
+
     payment_status: 'unpaid',
     internal_notes: 'Prospect identifié lors de GÉOMTL 2025.',
     promo_code: null,

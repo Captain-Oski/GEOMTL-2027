@@ -396,16 +396,19 @@ export function PartnerForm({ partner, peutModifier = true }: { partner?: Partne
             <input type="url" value={String(form.contract_url ?? '')} onChange={(e) => set('contract_url', e.target.value)} className={inputClass} placeholder="https://..." />
           </div>
           <div>
-            <label className={labelClass}>URL de la facture</label>
+            <label className={labelClass}>URL de la facture (QuickBooks ou autre)</label>
             <input type="url" value={String(form.invoice_url ?? '')} onChange={(e) => set('invoice_url', e.target.value)} className={inputClass} placeholder="https://..." />
+            {partner?.id && form.invoice_url !== partner.invoice_url && (
+              <p className="mt-1 text-xs text-amber-400">Enregistrez d&apos;abord vos modifications pour mettre à jour le lien envoyé.</p>
+            )}
           </div>
         </Grid>
         {partner?.id && (
           <BlocFacture
             table="partners"
             id={partner.id}
+            invoiceUrl={partner.invoice_url}
             invoiceSentDate={partner.invoice_sent_date}
-            invoiceFilePath={partner.invoice_file_path}
             peutModifier={peutModifier}
           />
         )}

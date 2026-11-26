@@ -67,7 +67,6 @@ export type Partner = {
   follow_up_date: string | null
   contract_url: string | null
   invoice_url: string | null
-  invoice_file_path: string | null // chemin dans le bucket Storage « factures », pour l'envoi par courriel
   payment_status: PaymentStatus
   internal_notes: string | null
 
@@ -162,7 +161,6 @@ export type Exhibitor = {
   follow_up_date: string | null
   contract_url: string | null
   invoice_url: string | null
-  invoice_file_path: string | null // chemin dans le bucket Storage « factures », pour l'envoi par courriel
   payment_status: PaymentStatus
   internal_notes: string | null
 

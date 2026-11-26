@@ -135,6 +135,17 @@ function bloc(titre: string, texte: string) {
     </tr>`
 }
 
+function bouton(lien: string, texte: string): string {
+  return `
+    <table role="presentation" cellpadding="0" cellspacing="0">
+      <tr>
+        <td style="background:${TEINTE.encre};">
+          <a href="${lien}" style="display:inline-block; padding:14px 28px; font-family:Arial, Helvetica, sans-serif; font-size:13px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:${TEINTE.creme}; text-decoration:none;">${texte}</a>
+        </td>
+      </tr>
+    </table>`
+}
+
 function gabaritInvitation({
   salutation,
   salutationEn,
@@ -147,14 +158,6 @@ function gabaritInvitation({
   lien: string
 }): string {
   const banniere = `${URL_SITE}/images/brand/degrade-trame.jpg`
-  const bouton = (texte: string) => `
-    <table role="presentation" cellpadding="0" cellspacing="0">
-      <tr>
-        <td style="background:${TEINTE.encre};">
-          <a href="${lien}" style="display:inline-block; padding:14px 28px; font-family:Arial, Helvetica, sans-serif; font-size:13px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:${TEINTE.creme}; text-decoration:none;">${texte}</a>
-        </td>
-      </tr>
-    </table>`
 
   return `<!doctype html>
 <html lang="fr">
@@ -224,7 +227,7 @@ function gabaritInvitation({
 
           <tr>
             <td style="padding:8px 28px 32px 28px;">
-              ${bouton('Faire ma demande maintenant')}
+              ${bouton(lien, 'Faire ma demande maintenant')}
               <p style="margin:18px 0 0 0; font-family:Arial, Helvetica, sans-serif; font-size:13px; color:${TEINTE.encreDouce};">Une question avant de vous lancer ? Répondez simplement à ce courriel.</p>
             </td>
           </tr>
@@ -271,7 +274,7 @@ function gabaritInvitation({
 
           <tr>
             <td style="padding:0 28px 32px 28px;">
-              ${bouton('Submit my request now')}
+              ${bouton(lien, 'Submit my request now')}
               <p style="margin:18px 0 0 0; font-family:Arial, Helvetica, sans-serif; font-size:13px; color:${TEINTE.encreDouce};">Questions before you dive in? Just reply to this email.</p>
             </td>
           </tr>
@@ -293,11 +296,11 @@ function gabaritInvitation({
 
 // ─── Facture ────────────────────────────────────────────────
 // Courriel bilingue (FR puis EN) envoyé depuis la fiche partenaire ou
-// exposant, avec le PDF de la facture en pièce jointe réelle (voir
-// lib/actions/factures.ts). Pas de montant ni de lien : la pièce jointe
-// suffit, et aucune donnée de montant fiable n'existe sur les fiches.
+// exposant, avec un lien vers la facture (QuickBooks ou autre, déjà collé
+// dans le champ « URL de la facture » de la fiche). Pas de pièce jointe,
+// pas de montant : le lien mène directement à la facture en ligne.
 
-export function texteFacture(entrepriseBrut: string, contactNom: string | null): { subject: string; text: string; html: string } {
+export function texteFacture(entrepriseBrut: string, contactNom: string | null, lien: string): { subject: string; text: string; html: string } {
   const entreprise = echapper(entrepriseBrut)
   const salutation = contactNom ? `Bonjour ${contactNom},` : 'Bonjour,'
   const salutationEn = contactNom ? `Hello ${contactNom},` : 'Hello,'
@@ -305,7 +308,7 @@ export function texteFacture(entrepriseBrut: string, contactNom: string | null):
   const text = [
     salutation,
     '',
-    `Vous trouverez ci-joint la facture GÉOMTL 2027 pour ${entrepriseBrut}.`,
+    `Voici le lien vers la facture GÉOMTL 2027 pour ${entrepriseBrut} : ${lien}`,
     '',
     'Pour toute question, répondez simplement à ce courriel.',
     '',
@@ -316,7 +319,7 @@ export function texteFacture(entrepriseBrut: string, contactNom: string | null):
     '',
     salutationEn,
     '',
-    `Please find attached the GÉOMTL 2027 invoice for ${entrepriseBrut}.`,
+    `Here is the link to the GÉOMTL 2027 invoice for ${entrepriseBrut}: ${lien}`,
     '',
     'Questions? Just reply to this email.',
     '',
@@ -347,18 +350,20 @@ export function texteFacture(entrepriseBrut: string, contactNom: string | null):
           <tr>
             <td style="padding:32px 28px;">
               <p style="margin:0 0 18px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; color:${TEINTE.encre};">${salutation}</p>
-              <p style="margin:0 0 24px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:24px; color:${TEINTE.encreDouce};">Vous trouverez ci-joint la facture GÉOMTL 2027 pour <strong style="color:${TEINTE.encre};">${entreprise}</strong>.</p>
-              <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:13px; color:${TEINTE.encreDouce};">Pour toute question, répondez simplement à ce courriel.</p>
+              <p style="margin:0 0 24px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:24px; color:${TEINTE.encreDouce};">Voici le lien vers la facture GÉOMTL 2027 pour <strong style="color:${TEINTE.encre};">${entreprise}</strong>.</p>
+              ${bouton(lien, 'Voir la facture')}
+              <p style="margin:18px 0 0 0; font-family:Arial, Helvetica, sans-serif; font-size:13px; color:${TEINTE.encreDouce};">Pour toute question, répondez simplement à ce courriel.</p>
             </td>
           </tr>
 
           <tr><td style="border-top:1px solid ${TEINTE.cremeFonce};"></td></tr>
 
           <tr>
-            <td style="padding:28px 28px;">
+            <td style="padding:28px 28px 32px 28px;">
               <p style="margin:0 0 18px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; color:${TEINTE.encre};">${salutationEn}</p>
-              <p style="margin:0 0 20px 0; font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:22px; color:${TEINTE.encreDouce};">Please find attached the GÉOMTL 2027 invoice for <strong style="color:${TEINTE.encre};">${entreprise}</strong>.</p>
-              <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:13px; color:${TEINTE.encreDouce};">Questions? Just reply to this email.</p>
+              <p style="margin:0 0 20px 0; font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:22px; color:${TEINTE.encreDouce};">Here is the link to the GÉOMTL 2027 invoice for <strong style="color:${TEINTE.encre};">${entreprise}</strong>.</p>
+              ${bouton(lien, 'View invoice')}
+              <p style="margin:18px 0 0 0; font-family:Arial, Helvetica, sans-serif; font-size:13px; color:${TEINTE.encreDouce};">Questions? Just reply to this email.</p>
             </td>
           </tr>
 
