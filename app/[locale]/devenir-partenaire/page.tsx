@@ -9,9 +9,11 @@ export const revalidate = 300;
 export default async function DevenirPartenairePage(
   props: {
     params: Promise<{ locale: string }>;
+    searchParams: Promise<{ ref?: string }>;
   }
 ) {
   const params = await props.params;
+  const searchParams = await props.searchParams;
 
   const {
     locale
@@ -19,5 +21,5 @@ export default async function DevenirPartenairePage(
 
   setRequestLocale(locale);
   const kiosques = await getKiosquesPublics();
-  return <DevenirPartenaire kiosques={kiosques} />;
+  return <DevenirPartenaire kiosques={kiosques} codeProspect={searchParams.ref ?? null} />;
 }

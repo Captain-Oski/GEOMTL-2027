@@ -49,12 +49,14 @@ export default function ModaleReservation({
   ouvert,
   kiosqueInitial,
   kiosquesDisponibles,
+  codeProspect,
   onFermer,
 }: {
   fr: boolean;
   ouvert: boolean;
   kiosqueInitial: number | null; // kiosque sélectionné sur le plan, s'il y en a un
   kiosquesDisponibles: number[];
+  codeProspect?: string | null; // lien d'invitation (?ref=...) : relie la demande à son prospect d'origine
   onFermer: () => void;
 }) {
   const dialogue = useRef<HTMLDialogElement>(null);
@@ -134,7 +136,13 @@ export default function ModaleReservation({
       const retour = await fetch('/api/demandes-kiosques', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...donnees, kiosque: Number(champs.kiosque), site_web: piege, duree_ms: Math.round(performance.now() - ouvertA.current) }),
+        body: JSON.stringify({
+          ...donnees,
+          kiosque: Number(champs.kiosque),
+          site_web: piege,
+          duree_ms: Math.round(performance.now() - ouvertA.current),
+          code_prospect: codeProspect || null,
+        }),
       });
       const corps = await retour.json().catch(() => ({}));
       if (retour.ok) {

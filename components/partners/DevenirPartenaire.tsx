@@ -57,7 +57,7 @@ const NIVEAUX_VISUELS: Record<string, { globe: string; filet: string; accent: st
 
 // Contenu de la page Devenir partenaire. L'état des kiosques est chargé côté
 // serveur (app/[locale]/devenir-partenaire/page.tsx) et passé au plan.
-export default function DevenirPartenaire({ kiosques }: { kiosques: KiosquePublic[] }) {
+export default function DevenirPartenaire({ kiosques, codeProspect }: { kiosques: KiosquePublic[]; codeProspect?: string | null }) {
   const t = useTranslations('becomePartner');
   const locale = useLocale();
   const fr = locale === 'fr';
@@ -146,6 +146,7 @@ export default function DevenirPartenaire({ kiosques }: { kiosques: KiosquePubli
         ouvert={formulaire}
         kiosqueInitial={demande.kiosque}
         kiosquesDisponibles={demande.disponibles}
+        codeProspect={codeProspect}
         onFermer={() => setFormulaire(false)}
       />
 

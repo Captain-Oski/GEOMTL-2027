@@ -4,10 +4,11 @@ import { useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import PlanKiosques from '@/components/partners/PlanKiosques'
 import { DemandesKiosques } from '@/components/admin/kiosques/DemandesKiosques'
+import { Prospects } from '@/components/admin/prospects/Prospects'
 import { choixDemande } from '@/lib/demandes-kiosques'
 import { ListeOrganisations } from './ListeOrganisations'
 import { confirmerReservation, libererKiosque, modifierReservation } from '@/lib/actions/kiosques'
-import type { DemandeKiosque, Exhibitor, Kiosque, Partner } from '@/lib/supabase/types'
+import type { DemandeKiosque, Exhibitor, Kiosque, Partner, Prospect } from '@/lib/supabase/types'
 
 export type FicheLiee = {
   id: string
@@ -18,7 +19,7 @@ export type FicheLiee = {
   detail: string
 }
 
-export type Onglet = 'demandes' | 'organisations' | 'plan'
+export type Onglet = 'demandes' | 'organisations' | 'prospection' | 'plan'
 
 export type Executer = (
   fn: () => Promise<{ error?: string; avertissement?: string }>,
@@ -34,6 +35,8 @@ export function AdminOrganisationsPage({
   fiches,
   partnersArchives,
   exhibitorsArchives,
+  prospects,
+  prospectsArchives,
   peutModifier,
   peutSupprimer,
 }: {
@@ -45,6 +48,8 @@ export function AdminOrganisationsPage({
   fiches: FicheLiee[]
   partnersArchives: Partner[]
   exhibitorsArchives: Exhibitor[]
+  prospects: Prospect[]
+  prospectsArchives: Prospect[]
   peutModifier: boolean
   peutSupprimer: boolean
 }) {
@@ -115,6 +120,7 @@ export function AdminOrganisationsPage({
         {([
           ['demandes', `Demandes${nouvelles ? ` (${nouvelles})` : ''}`],
           ['organisations', `Organisations (${partners.length + exhibitors.length})`],
+          ['prospection', `Prospection (${prospects.length})`],
           ['plan', 'Plan des kiosques'],
         ] as [Onglet, string][]).map(([cle, libelle]) => (
           <button
@@ -140,6 +146,17 @@ export function AdminOrganisationsPage({
           peutModifier={peutModifier}
           peutSupprimer={peutSupprimer}
           executer={executer}
+        />
+      )}
+
+      {onglet === 'prospection' && (
+        <Prospects
+          prospects={prospects}
+          prospectsArchives={prospectsArchives}
+          peutModifier={peutModifier}
+          peutSupprimer={peutSupprimer}
+          executer={executer}
+          allerAuxDemandes={() => changerOnglet('demandes')}
         />
       )}
 

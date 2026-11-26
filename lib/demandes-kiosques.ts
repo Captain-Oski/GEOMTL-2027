@@ -64,6 +64,10 @@ export interface DonneesDemande {
   message: string;
   consentement: boolean;
   langue: 'fr' | 'en';
+  // Code de suivi du lien d'invitation (?ref=...), s'il y en a un. Jamais
+  // validé strictement : un code absent, inconnu ou expiré ne bloque rien,
+  // la demande est simplement déposée sans lien à un prospect.
+  code_prospect: string | null;
 }
 
 export type CodeErreur = 'requis' | 'trop_court' | 'trop_long' | 'invalide';
@@ -115,6 +119,7 @@ export function validerDemande(brut: Record<string, unknown>): { donnees: Donnee
     message: texte(brut.message, true),
     consentement: brut.consentement === true,
     langue: brut.langue === 'en' ? 'en' : 'fr',
+    code_prospect: texte(brut.code_prospect).slice(0, 40) || null,
   };
   // Même personne : le contact du kiosque reprend le responsable de la facturation
   if (meme) {

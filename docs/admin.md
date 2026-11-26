@@ -17,7 +17,7 @@ Une action serveur peut être appelée directement, sans passer par l'interface.
 | Entrée | Contenu |
 |---|---|
 | Tableau de bord | Nouvelles demandes, kiosques disponibles, statistiques des partenaires et des exposants |
-| Partenaires et exposants | Onglets Demandes, Organisations et Plan des kiosques ; pastille du nombre de nouvelles demandes |
+| Partenaires et exposants | Onglets Demandes, Organisations, Prospection et Plan des kiosques ; pastille du nombre de nouvelles demandes |
 | Programmation | Sessions du programme |
 | Utilisateurs | Comptes et rôles (admin seulement) |
 
@@ -35,9 +35,10 @@ Une seule page regroupe ce qui était réparti entre Partenaires, Exposants et K
   - Actions rapides sur chaque ligne : logo reçu, publication sur le site, « Marquer payé », « Archiver » et « Supprimer » (visible pour les admins seulement).
   - Sous le tableau, **Fiches archivées** : les restaurer, ou les supprimer (admin).
   - Boutons « + Partenaire » et « + Exposant » pour créer une fiche.
+- **Prospection** : liste séparée des anciens partenaires et exposants à recontacter, invitations par courriel et suivi des réponses. Ne touche jamais aux tables partners/exhibitors : une fiche n'existe que si le comité « Accepte » la demande déposée. Détails dans [Prospection](prospection.md).
 - **Plan des kiosques** : confirmer, modifier ou libérer la réservation d'un kiosque. Le plan fait foi : ces actions mettent à jour le numéro et le statut de kiosque de la fiche liée. L'inverse n'existe pas : changer le numéro sur une fiche ne modifie pas le plan.
 
-L'onglet choisi reste dans l'adresse (`?onglet=demandes`, `organisations` ou `plan`). Sans onglet précisé, la page s'ouvre sur Demandes s'il y a de nouvelles demandes, sinon sur Organisations.
+L'onglet choisi reste dans l'adresse (`?onglet=demandes`, `organisations`, `prospection` ou `plan`). Sans onglet précisé, la page s'ouvre sur Demandes s'il y a de nouvelles demandes, sinon sur Organisations.
 
 Les anciennes adresses `/admin/partners`, `/admin/exhibitors` et `/admin/kiosques` redirigent vers cette page, ce qui garde valides les favoris et les liens des courriels déjà envoyés.
 

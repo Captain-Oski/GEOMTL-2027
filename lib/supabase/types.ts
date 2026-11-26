@@ -209,6 +209,35 @@ export type PublicExhibitor = Pick<
   | 'year'
 >
 
+// ─── Prospect (prospection, avant toute fiche) ─────────────
+
+export type ProspectStatus = 'a_contacter' | 'invite' | 'relance' | 'repondu' | 'decline' | 'sans_suite'
+
+export type Prospect = {
+  id: string
+
+  company_name: string
+  contact_name: string | null
+  contact_email: string | null
+  contact_phone: string | null
+  website_url: string | null
+
+  // Code de suivi du lien d'invitation (?ref=...)
+  code: string
+
+  status: ProspectStatus
+  year: number
+
+  invited_at: string | null
+  last_relance_at: string | null
+  responded_at: string | null
+  internal_notes: string | null
+
+  created_at: string
+  updated_at: string
+  archived_at: string | null
+}
+
 // ─── Contract ─────────────────────────────────────────────
 
 export type ContractStatus = 'draft' | 'sent' | 'signed' | 'cancelled'

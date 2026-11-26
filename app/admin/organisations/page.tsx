@@ -1,6 +1,7 @@
 import { getDemandesKiosques, getKiosquesAdmin } from '@/lib/data/kiosques'
 import { getArchivedExhibitors, getExhibitors } from '@/lib/data/exhibitors'
 import { getArchivedPartners, getPartners } from '@/lib/data/partners'
+import { getArchivedProspects, getProspects } from '@/lib/data/prospects'
 import { peutEditer, sessionCourante } from '@/lib/auth/droits'
 import { LIBELLES_TYPES_PARTENAIRE } from '@/lib/partenaires'
 import {
@@ -9,7 +10,7 @@ import {
   type Onglet,
 } from '@/components/admin/organisations/AdminOrganisationsPage'
 
-const ONGLETS: Onglet[] = ['demandes', 'organisations', 'plan']
+const ONGLETS: Onglet[] = ['demandes', 'organisations', 'prospection', 'plan']
 
 export const metadata = {
   title: 'Partenaires et exposants - Admin GÉOMTL',
@@ -23,13 +24,15 @@ export default async function OrganisationsPage(
   }
 ) {
   const searchParams = await props.searchParams;
-  const [kiosques, demandes, exhibitors, partners, partnersArchives, exhibitorsArchives, { role }] = await Promise.all([
+  const [kiosques, demandes, exhibitors, partners, partnersArchives, exhibitorsArchives, prospects, prospectsArchives, { role }] = await Promise.all([
     getKiosquesAdmin(),
     getDemandesKiosques(),
     getExhibitors(),
     getPartners(),
     getArchivedPartners(),
     getArchivedExhibitors(),
+    getProspects(),
+    getArchivedProspects(),
     sessionCourante(),
   ])
 
@@ -55,6 +58,8 @@ export default async function OrganisationsPage(
       fiches={fiches}
       partnersArchives={partnersArchives}
       exhibitorsArchives={exhibitorsArchives}
+      prospects={prospects}
+      prospectsArchives={prospectsArchives}
       peutModifier={peutEditer(role)}
       peutSupprimer={role === 'admin'}
     />

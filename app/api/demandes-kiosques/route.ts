@@ -1,10 +1,10 @@
 import { createHash } from 'crypto';
-import nodemailer from 'nodemailer';
 import { NextResponse, type NextRequest } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { COOKIE_COMITE, accesComiteValide, siteEnConstruction } from '@/lib/acces-comite';
 import { DELAI_MINIMUM_MS, LIBELLES_NIVEAUX, SANS_PREFERENCE, validerDemande, type DonneesDemande } from '@/lib/demandes-kiosques';
 import { EVENT_CONFIG } from '@/data/config';
+import { enLigne, transporteurGmail } from '@/lib/courriel';
 
 // Demandes « Devenir partenaire ou exposant » envoyées depuis le plan des
 // kiosques de la page Devenir partenaire. Le public n'écrit jamais directement dans la base :
@@ -103,59 +103,70 @@ export async function POST(request: NextRequest) {
   }
 
   // 8. Enregistrement
-  const { error: erreurInsertion } = await supabase.from('demandes_kiosques').insert({
-    kiosque_numero: choix[0] ?? null,
-    kiosque_choix_2: choix[1] ?? null,
-    kiosque_choix_3: choix[2] ?? null,
-    niveau: donnees.niveau,
-    organisation: donnees.organisation,
-    organisation_adresse: donnees.organisation_adresse,
-    organisation_telephone: donnees.organisation_telephone,
-    principal_nom: donnees.principal_nom,
-    principal_courriel: donnees.principal_courriel,
-    principal_telephone: donnees.principal_telephone,
-    kiosque_nom: donnees.kiosque_nom,
-    kiosque_courriel: donnees.kiosque_courriel,
-    kiosque_telephone: donnees.kiosque_telephone,
-    message: donnees.message || null,
-    langue: donnees.langue,
-    consentement: donnees.consentement,
-    empreinte_ip: ip,
-  });
-  if (erreurInsertion) {
-    console.error('[demandes-kiosques] insertion', erreurInsertion.message);
+  const { data: creee, error: erreurInsertion } = await supabase
+    .from('demandes_kiosques')
+    .insert({
+      kiosque_numero: choix[0] ?? null,
+      kiosque_choix_2: choix[1] ?? null,
+      kiosque_choix_3: choix[2] ?? null,
+      niveau: donnees.niveau,
+      organisation: donnees.organisation,
+      organisation_adresse: donnees.organisation_adresse,
+      organisation_telephone: donnees.organisation_telephone,
+      principal_nom: donnees.principal_nom,
+      principal_courriel: donnees.principal_courriel,
+      principal_telephone: donnees.principal_telephone,
+      kiosque_nom: donnees.kiosque_nom,
+      kiosque_courriel: donnees.kiosque_courriel,
+      kiosque_telephone: donnees.kiosque_telephone,
+      message: donnees.message || null,
+      langue: donnees.langue,
+      consentement: donnees.consentement,
+      empreinte_ip: ip,
+    })
+    .select('id')
+    .single();
+  if (erreurInsertion || !creee) {
+    console.error('[demandes-kiosques] insertion', erreurInsertion?.message);
     return reponse(503, { erreur: 'service_indisponible' });
   }
 
-  // 9. Courriels : un échec est consigné, la demande reste enregistrée
+  // 9. Lien avec le prospect d'origine, s'il y a un code de suivi valide
+  // (lien d'invitation envoyé depuis l'onglet Prospection). Jamais bloquant.
+  if (donnees.code_prospect) await relierProspect(supabase, creee.id, donnees.code_prospect);
+
+  // 10. Courriels : un échec est consigné, la demande reste enregistrée
   await envoyerCourriels(donnees, choix, origine);
 
   return reponse(201, { ok: true, retires: demandes.filter((n) => !choix.includes(n)) });
 }
 
-// ─── Courriels (Gmail du compte Google Workspace) ─────────
-// Le site se connecte au compte info@ avec un mot de passe d'application et
-// envoie en tant que partenariat@, un alias déclaré dans Gmail (« Envoyer des
-// e-mails en tant que »). Texte brut seulement : rien de ce que tape le
-// visiteur n'est interprété.
+// Relie la demande à son prospect d'origine et marque celui-ci « répondu ».
+// Un code absent, inconnu, déjà archivé ou en erreur ne doit jamais faire
+// échouer la demande du visiteur : on consigne et on continue.
+async function relierProspect(supabase: ReturnType<typeof createAdminClient>, demandeId: string, code: string) {
+  try {
+    const { data: prospect } = await supabase
+      .from('prospects')
+      .select('id')
+      .eq('code', code)
+      .is('archived_at', null)
+      .maybeSingle();
+    if (!prospect) return;
 
-function transporteurGmail() {
-  const user = process.env.GMAIL_UTILISATEUR;
-  const pass = process.env.GMAIL_MOT_DE_PASSE;
-  if (!user || !pass) return null;
-  return nodemailer.createTransport({
-    host: 'smtp.gmail.com',
-    port: 465,
-    secure: true,
-    auth: { user, pass },
-    connectionTimeout: 10_000,
-    greetingTimeout: 10_000,
-    socketTimeout: 15_000,
-  });
+    await supabase.from('demandes_kiosques').update({ prospect_id: prospect.id }).eq('id', demandeId);
+    await supabase
+      .from('prospects')
+      .update({ status: 'repondu', responded_at: new Date().toISOString() })
+      .eq('id', prospect.id);
+  } catch (e) {
+    console.error('[demandes-kiosques] relierProspect', e);
+  }
 }
 
-// Le nom d'organisation va dans le sujet : aucun saut de ligne dans un en-tête
-const enLigne = (texte: string) => texte.replace(/[\r\n]+/g, ' ').trim();
+// ─── Courriels (Gmail du compte Google Workspace) ─────────
+// Transport partagé avec les invitations de prospection : voir lib/courriel.ts.
+// Texte brut seulement : rien de ce que tape le visiteur n'est interprété.
 
 async function envoyerCourriels(d: DonneesDemande, choix: number[], origine: string) {
   const smtp = transporteurGmail();
