@@ -14,7 +14,7 @@ L'onglet **Prospection** (`/admin/organisations?onglet=prospection`) garde la li
 
 ### 2. Envoyer l'invitation
 
-- Le bouton **Envoyer l'invitation** (puis **Relancer** pour les envois suivants) part du compte Gmail du comité (même configuration que les demandes de kiosque). Le texte est bilingue (FR puis EN), neutre sur le palier ou le type (partenaire/exposant) : l'entreprise choisit elle-même dans le formulaire.
+- Le bouton **Envoyer l'invitation** (puis **Relancer** pour les envois suivants) part du compte Gmail du comité (même configuration que les demandes de kiosque). Le courriel est en HTML (charte 2027 : crème/encre, boutons carrés), avec un repli en texte brut pour les clients qui ne rendent pas le HTML ; le contenu reste bilingue (FR puis EN, sections symétriques) et neutre sur le palier ou le type (partenaire/exposant) — l'entreprise choisit elle-même dans le formulaire. Le gabarit met en avant les nouveautés de l'édition tout en insistant sur la continuité avec les éditions précédentes, et se termine par un rappel que les budgets 2027 se décident maintenant.
 - Le lien du courriel pointe vers `/devenir-partenaire?ref=<code>`. Le statut passe à **Invité** au premier envoi, puis **Relancé** ensuite ; les dates sont gardées (`invited_at`, `last_relance_at`).
 - Sans `GMAIL_UTILISATEUR`/`GMAIL_MOT_DE_PASSE` configurés, le bouton renvoie une erreur claire plutôt que d'échouer silencieusement.
 
@@ -52,7 +52,7 @@ Mêmes variables que les demandes de kiosque (`GMAIL_UTILISATEUR`, `GMAIL_MOT_DE
 | `components/admin/prospects/Prospects.tsx` | Onglet « Prospection » : liste, import, fiche détail |
 | `lib/actions/prospects.ts` | Actions de l'admin : créer, importer, inviter/relancer, statuts, archiver |
 | `lib/data/prospects.ts` | Lecture des prospects (actifs et archivés) |
-| `lib/courriel.ts` | Transport Gmail partagé et texte de l'invitation |
+| `lib/courriel.ts` | Transport Gmail partagé, gabarit HTML (charte 2027) et texte brut de repli de l'invitation |
 | `app/api/demandes-kiosques/route.ts` | Liaison demande ↔ prospect (`relierProspect`) après l'enregistrement |
 | `lib/demandes-kiosques.ts` | Champ `code_prospect`, transporté sans validation stricte |
 | `app/[locale]/devenir-partenaire/page.tsx`, `components/partners/DevenirPartenaire.tsx`, `ModaleReservation.tsx` | Lecture du `?ref=` et transmission jusqu'au formulaire |

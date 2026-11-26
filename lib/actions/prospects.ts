@@ -198,7 +198,7 @@ export async function envoyerInvitation(id: string): Promise<Resultat> {
   if (erreurLecture || !prospect) return { error: erreurLecture?.message ?? 'Prospect introuvable.' }
   if (!prospect.contact_email) return { error: 'Aucun courriel de contact sur cette fiche.' }
 
-  const { subject, text } = texteInvitationProspect(prospect as Prospect)
+  const { subject, text, html } = texteInvitationProspect(prospect as Prospect)
   try {
     await smtp.sendMail({
       from: process.env.COURRIEL_EXPEDITEUR || EXPEDITEUR_PAR_DEFAUT,
@@ -206,6 +206,7 @@ export async function envoyerInvitation(id: string): Promise<Resultat> {
       replyTo: 'partenariat@geomtl.com',
       subject,
       text,
+      html,
     })
   } catch (e) {
     return { error: e instanceof Error ? e.message : "Échec de l'envoi du courriel." }
