@@ -157,7 +157,8 @@ function gabaritInvitation({
   entreprise: string
   lien: string
 }): string {
-  const logoBandeau = `${URL_SITE}/images/brand/logo-courriel-encre.png`
+  const bandeauFr = `${URL_SITE}/images/brand/bandeau-courriel-prospection-fr.jpg`
+  const bandeauEn = `${URL_SITE}/images/brand/bandeau-courriel-prospection-en.jpg`
 
   return `<!doctype html>
 <html lang="fr">
@@ -174,16 +175,8 @@ function gabaritInvitation({
         <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px; max-width:100%; background:${TEINTE.creme};">
 
           <tr>
-            <td style="background:${TEINTE.encre}; padding:22px 28px;">
-              <span style="font-family:Georgia, 'Times New Roman', serif; font-size:20px; font-weight:bold; color:${TEINTE.creme}; letter-spacing:0.5px;">GÉOMTL</span>
-              <span style="font-family:Arial, Helvetica, sans-serif; font-size:13px; color:${TEINTE.limeLisible}; letter-spacing:2px; vertical-align:middle; margin-left:6px;">2027</span>
-              <div style="font-family:Arial, Helvetica, sans-serif; font-size:12px; color:${TEINTE.cremeFonce}; margin-top:4px;">3–5 octobre 2027 · Centre de congrès de Saint-Hyacinthe</div>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="background:${TEINTE.creme}; padding:28px; text-align:center; border-bottom:1px solid ${TEINTE.cremeFonce};">
-              <img src="${logoBandeau}" width="240" alt="GÉOMTL 2027" style="display:block; width:240px; max-width:60%; height:auto; border:0; margin:0 auto;" />
+            <td style="background:${TEINTE.creme};">
+              <img src="${bandeauFr}" width="600" alt="GÉOMTL 2027 — 3–5 octobre 2027, Centre de congrès de Saint-Hyacinthe" style="display:block; width:100%; max-width:600px; height:auto; border:0;" />
             </td>
           </tr>
 
@@ -233,6 +226,12 @@ function gabaritInvitation({
           </tr>
 
           <tr><td style="border-top:1px solid ${TEINTE.cremeFonce};"></td></tr>
+
+          <tr>
+            <td style="background:${TEINTE.creme};">
+              <img src="${bandeauEn}" width="600" alt="GÉOMTL 2027 — October 3–5, 2027, Centre de congrès de Saint-Hyacinthe" style="display:block; width:100%; max-width:600px; height:auto; border:0;" />
+            </td>
+          </tr>
 
           <tr>
             <td style="padding:28px 28px 8px 28px;">
