@@ -157,7 +157,7 @@ function gabaritInvitation({
   entreprise: string
   lien: string
 }): string {
-  const logoBandeau = `${URL_SITE}/images/brand/logo-courriel-blanc.png`
+  const logoBandeau = `${URL_SITE}/images/brand/logo-courriel-encre.png`
 
   return `<!doctype html>
 <html lang="fr">
@@ -182,7 +182,7 @@ function gabaritInvitation({
           </tr>
 
           <tr>
-            <td style="background:${TEINTE.sarcelleLisible}; padding:28px; text-align:center;">
+            <td style="background:${TEINTE.creme}; padding:28px; text-align:center; border-bottom:1px solid ${TEINTE.cremeFonce};">
               <img src="${logoBandeau}" width="240" alt="GÉOMTL 2027" style="display:block; width:240px; max-width:60%; height:auto; border:0; margin:0 auto;" />
             </td>
           </tr>
