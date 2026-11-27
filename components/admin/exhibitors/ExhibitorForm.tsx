@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import type { Exhibitor, ExhibitorStatus, PaymentStatus, BoothStatus, BoothSize } from '@/lib/supabase/types'
 import { saveExhibitor } from '@/lib/actions/exhibitors'
 import { BlocFacture } from '@/components/admin/factures/BlocFacture'
+import { BlocLogo } from '@/components/admin/logos/BlocLogo'
 
 interface Props {
   exhibitor?: Exhibitor
@@ -158,6 +159,20 @@ export function ExhibitorForm({ exhibitor, peutModifier = true }: Props) {
             value={form.logo_url ?? ''}
             onChange={(e) => set('logo_url', e.target.value || null)}
           />
+          {exhibitor?.id && (
+            <div className="mt-2">
+              <BlocLogo
+                table="exhibitors"
+                id={exhibitor.id}
+                logoUrl={form.logo_url ?? null}
+                peutModifier={peutModifier}
+                onTeleverse={(url) => {
+                  set('logo_url', url)
+                  set('logo_received', true)
+                }}
+              />
+            </div>
+          )}
         </Field>
         <Field label="Texte alternatif du logo">
           <input

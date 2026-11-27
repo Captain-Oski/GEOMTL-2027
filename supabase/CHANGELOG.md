@@ -32,6 +32,9 @@ Toutes les migrations sont dans [`supabase/migrations/`](./migrations/).
 | V011 | [V011__droits_lecture_seule.sql](./migrations/V011__droits_lecture_seule.sql) | Lecture seule avec la clé publique : vues publiques de GÉOMTL et tables géospatiales du schéma `public` | 2026-11-02 | ✅ |
 | V012 | [V012__choix_de_kiosques.sql](./migrations/V012__choix_de_kiosques.sql) | 2e et 3e choix de kiosque facultatifs sur les demandes | 2026-11-02 | ✅ |
 | V013 | [V013__prospects.sql](./migrations/V013__prospects.sql) | Table `prospects` (prospection, séparée de partners/exhibitors) · code de suivi · lien `demandes_kiosques.prospect_id` · RLS sans accès anon | 2026-11-26 | ✅ |
+| V014 | [V014__factures.sql](./migrations/V014__factures.sql) | Facture en PDF téléversé (colonne `invoice_file_path`, bucket privé `factures`) · remplacé par un lien externe (V015) | 2026-11-26 | ❌ |
+| V015 | [V015__retrait_facture_pdf.sql](./migrations/V015__retrait_facture_pdf.sql) | Retrait de V014 : la facture reste un lien externe dans `invoice_url` | 2026-11-26 | ✅ |
+| V016 | [V016__logos.sql](./migrations/V016__logos.sql) | Bucket Storage public `logos`, pour le téléversement des logos de partenaires et exposants depuis leur fiche | 2026-11-27 | ✅ |
 
 ---
 

@@ -40,9 +40,9 @@ Le site est en ligne sur [www.geomtl.com](https://www.geomtl.com) depuis octobre
 - [ ] Authentifier le domaine `geomtl.com` dans Mailchimp avant le premier envoi
 
 ### Stockage des logos (Supabase Storage)
-- [ ] Créer un bucket `logos` dans Supabase Storage (accès public en lecture)
-- [ ] Configurer les politiques RLS du bucket (upload réservé aux editor/admin)
-- [ ] Ajouter un champ d'upload de fichier dans `PartnerForm` et `ExhibitorForm`
+- [x] Créer un bucket `logos` dans Supabase Storage (accès public en lecture, migration V016)
+- [x] Configurer les politiques RLS du bucket (upload réservé aux editor/admin, suppression à l'admin)
+- [x] Ajouter un champ d'upload de fichier dans `PartnerForm` et `ExhibitorForm`
 - [x] Envoi des factures par courriel depuis les fiches (lien QuickBooks déjà collé dans `invoice_url`) ; l'essai avec PDF téléversé dans un bucket Storage a été retiré (V015)
 
 ### Contenu public du site

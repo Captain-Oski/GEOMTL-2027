@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { savePartner } from '@/lib/actions/partners'
 import { TYPES_PARTENAIRE } from '@/lib/partenaires'
 import { BlocFacture } from '@/components/admin/factures/BlocFacture'
+import { BlocLogo } from '@/components/admin/logos/BlocLogo'
 import type {
   Partner, PartnerType, PartnerStatus, PaymentStatus, BoothStatus,
 } from '@/lib/supabase/types'
@@ -266,6 +267,20 @@ export function PartnerForm({ partner, peutModifier = true }: { partner?: Partne
               className={inputClass}
               placeholder="https://..."
             />
+            {partner?.id && (
+              <div className="mt-2">
+                <BlocLogo
+                  table="partners"
+                  id={partner.id}
+                  logoUrl={form.logo_url ?? null}
+                  peutModifier={peutModifier}
+                  onTeleverse={(url) => {
+                    set('logo_url', url)
+                    set('logo_received', true)
+                  }}
+                />
+              </div>
+            )}
           </div>
           <div>
             <label className={labelClass}>Texte alternatif du logo</label>
