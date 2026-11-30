@@ -340,9 +340,11 @@ export function PartnerForm({ partner, peutModifier = true }: { partner?: Partne
             <label className={labelClass}>Courriel du responsable de la facturation</label>
             <input
               type="email"
+              multiple
               value={String(form.primary_contact_email ?? '')}
               onChange={(e) => set('primary_contact_email', e.target.value)}
               className={inputClass}
+              placeholder="une ou plusieurs adresses, séparées par une virgule"
             />
           </div>
           <div>

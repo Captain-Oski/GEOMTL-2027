@@ -185,8 +185,10 @@ export async function markLogoReceived(
 
 // ─── Validation helpers ────────────────────────────────────
 
+// Accepte une liste séparée par des virgules (ex. deux responsables de la
+// facturation chez le même partenaire) : chaque adresse est validée séparément.
 function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+  return email.split(',').every((adresse) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adresse.trim()))
 }
 
 function isValidUrl(url: string): boolean {

@@ -256,9 +256,11 @@ export function ExhibitorForm({ exhibitor, peutModifier = true }: Props) {
         <Field label="Courriel du responsable de la facturation">
           <input
             type="email"
+            multiple
             className={input}
             value={form.primary_contact_email ?? ''}
             onChange={(e) => set('primary_contact_email', e.target.value || null)}
+            placeholder="une ou plusieurs adresses, séparées par une virgule"
           />
         </Field>
         <Field label="Téléphone du responsable de la facturation">
